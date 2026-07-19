@@ -142,3 +142,42 @@ cp -R food-traveler-skill ~/.codex/skills/food-traveler
 - 标题:餐段名(早 / 午 / 下午茶 / 晚 / 宵夜)+ 菜系
 - 中心:餐厅名 + 推荐菜(3-5 道)+ 评分
 - 底部:点单技巧 + 礼仪 + 排队建议
+
+
+## 9. v1.1 新增字段(美食数据)
+
+```json
+{
+  "rating_system": "michelin",        // michelin/dianping/google
+  "michelin_stars": "⭐⭐",         // ⭐/⭐⭐/⭐⭐⭐/🌿(绿星)/Bib Gourmand
+  "dianping_rating": "4.7/5",
+  "google_rating": "4.6/5",
+  "reservation": {                  // 预订完整信息
+    "phone": "0379-63211200",
+    "hours": "11:00-14:00, 17:00-21:00",
+    "platform": "美团",                // 美团/大众点评/OpenTable
+    "link": "https://..."
+  },
+  "open_hours_late": false,         // 是否宵夜(24h)
+  "reservation_needed": true,       // 是否必须订位
+  "walk_in_friendly": false,         // 是否可 walk-in
+  "kid_friendly": true,             // 是否适合带娃
+  "elderly_friendly": true,          // 老人友好(有无障碍)
+  "vegetarian_options": false,      // 是否有素食
+  "halal": false,                   // 清真
+  "spice_level": 0-3,                // 辣度 0=不辣 3=很辣
+  "credit_cards": true,             // 是否刷卡
+  "wifi": false,                    // 是否有 WiFi
+  "english_menu": true,             // 是否有英文菜单
+  "reservation_difficulty": "easy/medium/hard"  // 订位难度
+}
+```
+
+## 10. v1.1 新增脚本
+
+```bash
+# render_menu.py - 餐牌长条式输出
+# 单页:餐厅 + 推荐菜(长条式菜单板) + 评分
+# 适合:发布到小红书/朋友圈当"美食海报"
+python3 scripts/render_menu.py examples/chengdu-food-4d3n.json out/menu/
+```
